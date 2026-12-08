@@ -1,0 +1,22 @@
+{
+  "name": "Мой год — личный планер",
+  "short_name": "Мой год",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4fb",
+  "theme_color": "#6757d9",
+  "description": "Личный календарь и планер, работающий офлайн.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

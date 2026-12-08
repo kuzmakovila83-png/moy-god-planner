@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6757d9">
+<meta name="description" content="Личный офлайн-календарь и планер на год">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Мой год</title>
+<style>
+:root{--bg:#f5f4fb;--card:#fff;--ink:#25233a;--muted:#77758b;--accent:#6757d9;--line:#eceaf4;--shadow:0 8px 26px #332b6812}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:#f5f4fbf2;backdrop-filter:blur(12px);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:23px;font-weight:800;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+button,select,input,textarea{font:inherit}button{border:0;cursor:pointer}.iconbtn{background:white;border-radius:13px;padding:10px 13px;box-shadow:var(--shadow);color:var(--ink)}
+main{max-width:720px;margin:auto;padding:14px 14px 28px}.monthbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}.monthbar h2{font-size:20px;margin:0}.arrows{display:flex;gap:7px}
+.week,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;color:var(--muted);font-size:11px;padding:6px 0}.day{min-height:48px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 8px #332b6808;color:var(--ink);position:relative}.day.muted{opacity:.35}.day.today{outline:2px solid var(--accent)}.day.selected{background:var(--accent);color:#fff}.dots{display:flex;gap:3px;height:5px}.dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}.selected .dot{background:white}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.sectionhead h3{margin:0;font-size:17px}.pill{font-size:11px;color:var(--accent);background:#ece9ff;padding:5px 9px;border-radius:20px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:9px;box-shadow:var(--shadow)}.entry{display:flex;gap:11px;align-items:flex-start}.stripe{width:4px;align-self:stretch;border-radius:5px;min-height:44px}.entrybody{flex:1;min-width:0}.entrytitle{font-weight:700;font-size:15px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}.actions{display:flex;gap:6px}.smallbtn{background:#f2f0fa;border-radius:10px;padding:7px 9px;font-size:12px;color:#514b75}.empty{text-align:center;color:var(--muted);padding:22px 12px}
+nav{position:fixed;z-index:6;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#fffF;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around}nav button{background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px}nav button.active{color:var(--accent);font-weight:700}nav b{font-size:19px;line-height:20px}
+.fab{position:fixed;right:20px;bottom:92px;background:var(--accent);color:white;border-radius:18px;width:58px;height:58px;font-size:30px;box-shadow:0 9px 24px #6757d955;z-index:4}
+.view{display:none}.view.active{display:block}
+.listrow{display:flex;align-items:center;gap:10px}.listrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.done .entrytitle{text-decoration:line-through;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#17152b77;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--bg);width:100%;max-width:720px;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet h3{margin:0 0 14px;font-size:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid #e4e1ef;border-radius:12px;background:#fff;padding:12px;color:var(--ink);width:100%;min-width:0}.field textarea{min-height:74px;resize:vertical}.formactions{display:flex;gap:9px;margin-top:8px}.primary{background:var(--accent);color:#fff;border-radius:13px;padding:12px 16px;font-weight:700;flex:1}.secondary{background:#eae8f2;color:var(--ink);border-radius:13px;padding:12px 16px}.danger{background:#ffeded;color:#b33}.toolbar{display:flex;gap:8px;margin:10px 0}.toolbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px;background:white}.habitline{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.installhint{font-size:12px;color:var(--muted);padding:9px 12px;background:#eeecf8;border-radius:12px;margin-top:12px}
+@media(min-width:600px){.day{min-height:66px}.sheet{border-radius:24px;margin-bottom:20px}.modal{align-items:center;padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Мой год ✦</div><div class="sub">Твой календарь, задачи и планы — офлайн</div></div><button class="iconbtn" id="todayBtn">Сегодня</button></div></header>
+<main>
+<section id="calendarView" class="view active">
+ <div class="monthbar"><button class="iconbtn" id="prev">‹</button><h2 id="monthTitle"></h2><button class="iconbtn" id="next">›</button></div>
+ <div class="week"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+ <div class="grid" id="calendar"></div>
+ <div class="sectionhead"><h3 id="selectedTitle">Планы на день</h3><span class="pill" id="countPill">0 записей</span></div>
+ <div id="dayEntries"></div>
+ <div class="installhint" id="installHint">Совет: в Chrome нажми ⋮ → «Установить приложение» или «Добавить на главный экран».</div>
+</section>
+<section id="tasksView" class="view"><div class="sectionhead"><h3>Все задачи</h3><span class="pill" id="taskCount"></span></div><div id="tasksList"></div></section>
+<section id="habitsView" class="view"><div class="sectionhead"><h3>Привычки</h3><span class="pill">Ежедневно</span></div><div id="habitsList"></div><button class="primary" style="width:100%;margin-top:8px" id="addHabit">＋ Добавить привычку</button></section>
+<section id="settingsView" class="view"><div class="sectionhead"><h3>Настройки и данные</h3></div><div class="card"><b>Резервная копия</b><p class="meta">Сохрани свои записи в файл или восстанови их позже. Данные хранятся только на этом устройстве.</p><div class="formactions"><button class="primary" id="exportBtn">Экспорт JSON</button><button class="secondary" id="importBtn">Импорт</button></div><input type="file" id="importFile" accept="application/json" hidden></div><div class="card"><b>Работа без интернета</b><p class="meta">После первого открытия приложение сохраняется на устройстве. Календарь, записи, задачи и привычки доступны офлайн.</p></div><div class="card"><b>Сброс данных</b><p class="meta">Удалит все записи и привычки с этого устройства.</p><button class="secondary danger" id="clearBtn">Удалить все данные</button></div></section>
+</main>
+<button class="fab" id="addBtn" aria-label="Добавить запись">＋</button>
+<nav><button class="active" data-view="calendarView"><b>▦</b>Календарь</button><button data-view="tasksView"><b>✓</b>Задачи</button><button data-view="habitsView"><b>♡</b>Привычки</button><button data-view="settingsView"><b>⚙</b>Ещё</button></nav>
+<div class="modal" id="entryModal"><div class="sheet"><h3 id="modalTitle">Новая запись</h3><form id="entryForm"><input type="hidden" id="entryId"><div class="formgrid">
+<div class="field"><label>Дата</label><input type="date" id="fDate" required></div><div class="field"><label>Тип</label><select id="fType"><option>Занятие</option><option>Событие</option><option>Задача</option><option>Напоминание</option></select></div>
+<div class="field full"><label>Название</label><input id="fTitle" required maxlength="100" placeholder="Например, математика"></div>
+<div class="field"><label>Начало</label><input type="time" id="fTime"></div><div class="field"><label>Окончание</label><input type="time" id="fEnd"></div>
+<div class="field"><label>Преподаватель / имя</label><input id="fPerson" placeholder="Имя"></div><div class="field"><label>Место / аудитория</label><input id="fPlace" placeholder="Кабинет 12"></div>
+<div class="field"><label>Цвет</label><select id="fColor"><option value="#6757d9">Фиолетовый</option><option value="#278b78">Зелёный</option><option value="#e28a35">Оранжевый</option><option value="#df5b78">Розовый</option><option value="#4285c5">Синий</option><option value="#8b8b99">Серый</option></select></div>
+<div class="field"><label>Приоритет</label><select id="fPriority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></div>
+<div class="field full"><label>Домашнее задание / заметки</label><textarea id="fNotes" placeholder="Что нужно подготовить или не забыть…"></textarea></div>
+</div><div class="formactions"><button type="button" class="secondary" id="cancelModal">Отмена</button><button class="primary" type="submit">Сохранить</button></div><button type="button" class="secondary danger" id="deleteEntry" style="width:100%;margin-top:9px;display:none">Удалить запись</button></form></div></div>
+<script src="app.js"></script>
+</body></html>
